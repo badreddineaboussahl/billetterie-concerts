@@ -1,7 +1,7 @@
 # billetterie-concerts
 
-# Plateforme distribuée de réservation de billets de concert
-Projet consacré à la conception et au développement d’une plateforme de réservation de billets pour des concerts de musique.
+# Plateforme distribuée de réservation de billets de concert musique
+Projet consacré à la conception et au développement d’une plateforme de réservation de billets pour des concerts de musique avec un assistant Ai qui aide les clients .
 
 ## Objectif
 Permettre aux clients de consulter les concerts, de réserver un billet et de recevoir une confirmation après un paiement simulé.
