@@ -1,0 +1,177 @@
+.tableau-bord {
+  --tb-encre: #202939;
+  --tb-texte-secondaire: #596579;
+  --tb-bordure: #e6e9ef;
+  --tb-orange: #a63d14;
+  --tb-orange-fond: #fff1e9;
+  display: grid;
+  grid-template-columns: 234px minmax(0, 1fr);
+  min-height: 100vh;
+  color: var(--tb-encre);
+  background: #f5f6f9;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.tableau-bord a { color: var(--tb-orange); text-decoration: none; }
+.tableau-bord :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #9b3a14;
+  outline-offset: 3px;
+}
+.tb-sidebar {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--tb-bordure);
+  background: #fff;
+}
+.tableau-bord .tb-marque {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 69px;
+  padding: 12px 20px;
+  color: var(--tb-encre);
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+.tb-icone { flex: none; width: 19px; height: 19px; }
+.tb-initiales, .tb-pastille {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+}
+.tb-navigation { display: flex; flex: 1; flex-direction: column; gap: 5px; padding: 18px 13px; }
+.tableau-bord .tb-navigation :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 10px;
+  border-radius: 8px;
+  color: var(--tb-texte-secondaire);
+  background: transparent;
+  text-align: left;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.tableau-bord .tb-navigation :is(a, button):hover { color: var(--tb-orange); background: #fff6f1; }
+.tableau-bord .tb-navigation a[aria-current="page"] {
+  color: var(--tb-orange);
+  background: var(--tb-orange-fond);
+  box-shadow: inset 3px 0 #d15e2b;
+}
+.tableau-bord .tb-navigation .tb-deconnexion {
+  margin-top: auto;
+  border-top: 1px solid var(--tb-bordure);
+  border-radius: 0 0 8px 8px;
+  color: #9b3338;
+}
+.tableau-bord .tb-menu { display: none; }
+.tb-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 69px;
+  padding: 10px clamp(16px, 3vw, 36px);
+  border-bottom: 1px solid var(--tb-bordure);
+  background: #fff;
+}
+.tb-barre a, .tb-profil { display: flex; align-items: center; gap: 9px; font-size: .86rem; }
+.tb-profil { overflow-wrap: anywhere; }
+.tb-profil small, .tb-prochains :is(small, time) { display: block; margin-top: 3px; color: var(--tb-texte-secondaire); }
+.tb-initiales { border-radius: 50%; background: var(--tb-orange-fond); color: var(--tb-orange); font-weight: 750; text-transform: uppercase; }
+.tb-contenu { max-width: 1500px; margin-inline: auto; padding: clamp(18px, 3vw, 36px); }
+.tb-contenu h1 { margin: 0 0 22px; font-size: clamp(1.75rem, 4vw, 2.3rem); letter-spacing: -.045em; line-height: 1.16; }
+.tb-contenu h2 { font-size: 1.1rem; letter-spacing: -.025em; }
+.tb-carte, .tableau-bord :is(.admin-form, .admin-table, .admin-chiffres div, .message) {
+  border: 1px solid var(--tb-bordure);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 5px #23293a06;
+}
+.tb-bienvenue { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 21px; }
+.tb-bienvenue p { margin: 0 0 5px; font-size: 1.18rem; font-weight: 750; }
+.tb-bienvenue div > span, .tb-secondaire { color: var(--tb-texte-secondaire); font-size: .92rem; }
+.tableau-bord :is(.tb-primaire, main button) { background: #bc4618; color: #fff; }
+.tableau-bord :is(.tb-primaire, main button):hover { background: #9b3712; color: #fff; }
+.tb-primaire { display: inline-block; padding: 10px 14px; border-radius: 7px; font-size: .9rem; font-weight: 700; }
+.tb-indicateurs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-block: 18px; }
+.tableau-bord .tb-indicateur { display: grid; justify-items: start; align-content: start; gap: 9px; padding: 17px; color: var(--tb-texte-secondaire); font-size: .88rem; }
+.tb-indicateur:hover { border-color: #e7aa90; }
+.tb-indicateur strong { color: var(--tb-encre); font-size: 1.7rem; line-height: 1; }
+.tb-pastille.orange { color: #a53a15; background: #ffede2; }
+.tb-pastille.violet { color: #6140a4; background: #f0eaff; }
+.tb-pastille.bleu { color: #1d5e99; background: #e6f2ff; }
+.tb-pastille.vert { color: #16744e; background: #e1f7ec; }
+.tb-panneaux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.tb-panneau, .tb-etat { min-width: 0; padding: 18px; }
+.tb-panneau-entete { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.tb-panneau-entete a { font-size: .84rem; font-weight: 650; }
+.tb-panneau-entete a:hover, .tb-barre a:hover { text-decoration: underline; }
+.tb-barres, .tb-prochains { list-style: none; margin: 0; padding: 0; }
+.tb-barres { display: grid; gap: 14px; }
+.tb-barres li { display: grid; grid-template-columns: 86px minmax(0, 1fr) 38px; gap: 8px; align-items: center; font-size: .86rem; }
+.tb-barres strong { text-align: right; }
+.tb-piste { display: block; height: 9px; border-radius: 99px; background: #eff1f5; }
+.tb-piste span { display: block; height: 100%; border-radius: inherit; background: #c55424; }
+.tb-piste .confirmees { background: #168457; }
+.tb-piste .expirees { background: #79859a; }
+.tb-piste .annulees { background: #b64b64; }
+.tb-prochains li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding-block: 10px; border-top: 1px solid var(--tb-bordure); overflow-wrap: anywhere; }
+.tb-stock { color: #166443; background: #e7f6ee; border-radius: 6px; padding: 5px 7px; font-size: .76rem; }
+.tb-filtre { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--tb-texte-secondaire); font-size: .88rem; }
+.tableau-bord :is(.tb-filtre input, .tb-filtre select, .admin-champs input, .admin-champs textarea) {
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cdd4df;
+  border-radius: 7px;
+  color: var(--tb-encre);
+  background: #fff;
+  font: inherit;
+  color-scheme: light;
+}
+.tableau-bord .admin-table { box-shadow: none; }
+.tableau-bord .admin-table table { min-width: 525px; }
+.tableau-bord .admin-table :is(th, td) { border-color: var(--tb-bordure); overflow-wrap: anywhere; }
+.tableau-bord .admin-table thead { background: #f7f8fa; }
+.tableau-bord :is(.admin-table thead, .admin-table small, .admin-chiffres dt, .message) { color: var(--tb-texte-secondaire); }
+.tableau-bord main .bouton-secondaire { color: var(--tb-encre); background: #fff; border-color: #cdd4df; }
+.tableau-bord main .bouton-secondaire:hover { color: var(--tb-encre); background: #f3f5f7; }
+.tableau-bord main .admin-supprimer { color: #96394d; }
+.tableau-bord main .admin-supprimer:hover { color: #96394d; background: #fcecf1; }
+.tableau-bord .admin-statut { color: #81440c; background: #fff0da; }
+.tableau-bord .admin-statut:is(.publie, .confirmees) { color: #166443; background: #e7f6ee; }
+.tableau-bord .admin-statut.annulees { color: #96394d; background: #fcecf1; }
+.tableau-bord .admin-statut.complet, .tb-stock.complet { color: #96394d; background: #fcecf1; }
+.tableau-bord .admin-statut.expirees { color: #4d596e; background: #eef1f5; }
+.tableau-bord .admin-statut.client { color: #275787; background: #eaf2ff; }
+.tableau-bord .admin-statut.administrateur { color: #604091; background: #f0eaff; }
+.tableau-bord .auth-erreur { color: #9d2e34; }
+.tableau-bord .auth-succes { color: #166443; }
+
+@media (max-width: 950px) {
+  .tb-indicateurs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tb-panneaux { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .tableau-bord { display: block; }
+  .tb-sidebar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; z-index: 1; min-height: 0; border: 0; border-bottom: 1px solid var(--tb-bordure); }
+  .tableau-bord .tb-marque { min-height: 56px; padding: 8px 16px; }
+  .tableau-bord .tb-menu { display: grid; place-items: center; margin-right: 16px; padding: 8px; color: var(--tb-orange); background: var(--tb-orange-fond); }
+  .tb-navigation { display: none; grid-column: 1 / -1; padding: 4px 16px 12px; }
+  .tb-sidebar.ouverte .tb-navigation { display: flex; }
+  .tableau-bord .tb-navigation .tb-deconnexion { margin-top: 4px; }
+  .tb-barre { min-height: 55px; }
+}
+@media (max-width: 360px) {
+  .tb-indicateurs { grid-template-columns: 1fr; }
+}

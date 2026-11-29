@@ -1,0 +1,137 @@
+.mes-billets {
+  --billet-accent: #ffda22;
+  --billet-talon-fond: #f6f5f1;
+  --billet-perforation: #92919c;
+  --billet-statut-fond: #eaf6ed;
+  --billet-statut-texte: #205e37;
+  --billet-annule-fond: #faeded;
+  --billet-annule-texte: #8c353e;
+  max-width: 940px;
+  margin-inline: auto;
+  padding-block: clamp(10px, 3vw, 36px) 36px;
+}
+.theme-sombre .mes-billets {
+  --billet-talon-fond: #292a35;
+  --billet-perforation: #767889;
+  --billet-statut-fond: #243d32;
+  --billet-statut-texte: #b6edc7;
+  --billet-annule-fond: #462c35;
+  --billet-annule-texte: #ffb8bd;
+}
+.mes-billets-entete {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 20px);
+  margin-bottom: clamp(22px, 4vw, 37px);
+}
+.mes-billets-icone {
+  display: grid;
+  place-items: center;
+  width: clamp(45px, 5vw, 58px);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 13px;
+  color: #221c12;
+  background: var(--billet-accent);
+}
+.mes-billets-icone svg { width: 25px; height: 25px; }
+.mes-billets-entete h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 3.45rem); letter-spacing: -.055em; }
+.mes-billets-etat {
+  margin: 0;
+  padding: 22px;
+  border: 1px solid var(--site-bord);
+  border-radius: 14px;
+  background: var(--site-surface);
+}
+.mes-billets-etat p { margin-top: 0; }
+.mes-billets-etat a { color: inherit; }
+.billets-liste { display: grid; gap: 20px; padding: 0; margin: 0; list-style: none; }
+.billet-visuel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(195px, .42fr);
+  overflow: hidden;
+  border: 1px solid var(--site-bord);
+  border-radius: 17px;
+  background: var(--site-surface);
+  box-shadow: 0 5px 14px #0000000d;
+}
+.billet-corps {
+  padding: clamp(17px, 3.1vw, 30px);
+  border-inline-start: 5px solid var(--billet-accent);
+  min-width: 0;
+}
+.billet-corps h2 { margin: 7px 0 9px; font-size: clamp(1.42rem, 3.2vw, 2.25rem); letter-spacing: -.04em; overflow-wrap: anywhere; }
+.billet-date, .billet-lieu { margin: 4px 0 0; overflow-wrap: anywhere; }
+.billet-date { font-weight: 650; }
+.billet-lieu { color: var(--site-secondaire); }
+.billet-statut {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: var(--billet-statut-fond);
+  color: var(--billet-statut-texte);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.billet-annule .billet-corps { border-inline-start-color: var(--billet-perforation); }
+.billet-annule .billet-statut { background: var(--billet-annule-fond); color: var(--billet-annule-texte); }
+.billet-suivi { margin-top: 13px; font-size: .88rem; color: var(--site-secondaire); }
+.billet-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 18px; }
+.mes-billets .billet-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: .85rem;
+}
+.billet-talon {
+  position: relative;
+  display: grid;
+  align-content: center;
+  margin: 0;
+  padding: clamp(17px, 3vw, 28px);
+  gap: 13px;
+  border-inline-start: 1px dashed var(--billet-perforation);
+  background: var(--billet-talon-fond);
+}
+.billet-talon::before, .billet-talon::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: -9px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid var(--site-bord);
+  background: var(--site-fond);
+  pointer-events: none;
+}
+.billet-talon::before { inset-block-start: -10px; }
+.billet-talon::after { inset-block-end: -10px; }
+.billet-talon dt { color: var(--site-secondaire); font-size: .78rem; }
+.billet-talon dd { margin: 3px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.billet-zone dd { font-size: 1.1rem; }
+.billet-reference { padding-top: 10px; border-top: 1px solid var(--site-bord); }
+.billet-reference dd { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: .78rem; font-weight: 500; }
+
+@media (max-width: 580px) {
+  .billet-visuel { grid-template-columns: minmax(0, 1fr); }
+  .billet-talon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-inline-start: 0;
+    border-block-start: 1px dashed var(--billet-perforation);
+  }
+  .billet-talon::before, .billet-talon::after { inset-block: -10px auto; }
+  .billet-talon::before { inset-inline-start: -10px; }
+  .billet-talon::after { inset-inline: auto -10px; }
+  .billet-reference { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mes-billets-entete { animation: entree-mes-billets .55s ease-out both; }
+  .billets-liste { animation: entree-mes-billets .74s .08s cubic-bezier(.2, .75, .24, 1) both; }
+}
+@keyframes entree-mes-billets {
+  from { opacity: .2; transform: translateY(13px); }
+  to { opacity: 1; transform: none; }
+}

@@ -1,0 +1,692 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.site-billetterie {
+  --site-police-titres: 'Barlow Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+  --site-fond: #fcfcfd;
+  --site-surface: #fff;
+  --site-texte: #191a21;
+  --site-secondaire: #656675;
+  --site-bord: #e0e1e7;
+  --site-survol: #f4f4f7;
+  --site-accent: #ffda22;
+  min-height: 100vh;
+  color: var(--site-texte);
+  background: var(--site-fond);
+  font-family: Inter, 'Segoe UI', sans-serif;
+  font-size: .875rem;
+}
+.site-billetterie.theme-sombre {
+  --site-fond: #171820;
+  --site-surface: #22232d;
+  --site-texte: #f6f6fa;
+  --site-secondaire: #bcbcca;
+  --site-bord: #414251;
+  --site-survol: #30313d;
+  color-scheme: dark;
+}
+.site-billetterie .conteneur { width: min(1540px, calc(100% - 9vw)); }
+.barre-site { background: var(--site-surface); border-bottom: 1px solid var(--site-bord); }
+.barre-site-interieur {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(240px, 600px) minmax(max-content, 1fr);
+  align-items: center;
+  min-height: 66px;
+  gap: clamp(14px, 2vw, 36px);
+}
+.barre-site .marque { width: fit-content; gap: 9px; font-size: 1.45rem; letter-spacing: -.06em; }
+.barre-site .marque:hover { color: var(--site-texte); }
+.recherche-site {
+  display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 42px;
+  border: 1px solid var(--site-bord); border-radius: 40px; background: var(--site-fond);
+}
+.site-billetterie .bouton-recherche {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0;
+  border: 0; border-radius: 50%; background: transparent;
+}
+.site-billetterie .bouton-recherche:hover { background: var(--site-survol); }
+.recherche-site input { width: 100%; border: 0; padding: 11px 0; background: transparent; color: inherit; font: inherit; }
+.recherche-site input:focus { outline: none; }
+.recherche-site input::placeholder { color: var(--site-secondaire); }
+.recherche-site:focus-within { outline: 2px solid #bc8b00; }
+.loupe { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2px solid var(--site-secondaire); position: relative; }
+.loupe::after { content: ''; position: absolute; width: 7px; height: 2px; background: var(--site-secondaire); right: -5px; bottom: -3px; transform: rotate(45deg); }
+.barre-site .menu-compte { justify-content: flex-end; gap: 8px; font-size: .9rem; }
+.site-billetterie button { background: var(--site-accent); color: #221c12; }
+.site-billetterie button:hover { background: #ffe665; }
+.site-billetterie .bouton-secondaire, .site-billetterie .bouton-theme {
+  border: 1px solid var(--site-bord); color: var(--site-texte); background: var(--site-surface);
+}
+.site-billetterie :is(.bouton-secondaire, .bouton-theme):hover { background: var(--site-survol); }
+.site-billetterie .bouton-theme { width: 39px; height: 39px; padding: 0; border-radius: 50%; font-size: 1.35rem; }
+.site-billetterie :is(a, button, input, select):focus-visible { outline: 2px solid #bc8b00; outline-offset: 3px; }
+.site-billetterie .recherche-site input:focus-visible { outline: none; }
+.site-billetterie .lien-admin { color: inherit; }
+.site-billetterie main { padding-block: 18px 48px; }
+.site-billetterie .auth { margin-top: 34px; background: var(--site-surface); border-color: var(--site-bord); }
+.site-billetterie .auth input { color: inherit; background: var(--site-fond); border-color: var(--site-bord); }
+.site-billetterie .auth-erreur { color: #b52534; }
+.site-billetterie .auth-succes { color: #176343; }
+.site-billetterie.theme-sombre .auth-erreur { color: #ffabb3; }
+.site-billetterie.theme-sombre .auth-succes { color: #9ee9c8; }
+.filtres-catalogue { padding-bottom: 20px; border-bottom: 1px solid var(--site-bord); }
+.carrousel-accueil {
+  position: relative;
+  margin-bottom: 24px;
+  --decalage-fleche: clamp(6px, 1.3vw, 20px);
+}
+.carrousel-vue {
+  position: relative;
+  height: clamp(300px, 30vw, 452px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: #201309;
+}
+.carrousel-diapositive { position: absolute; inset: 0; }
+.carrousel-diapositive[inert] { pointer-events: none; }
+.diapositive-entrante { animation: carrousel-entre .48s ease-in-out both; }
+.diapositive-sortante { animation: carrousel-sort .48s ease-in-out both; }
+.carrousel-inverse .diapositive-entrante { animation-name: carrousel-entre-inverse; }
+.carrousel-inverse .diapositive-sortante { animation-name: carrousel-sort-inverse; }
+@keyframes carrousel-entre { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes carrousel-sort { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes carrousel-entre-inverse { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes carrousel-sort-inverse { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .carrousel-diapositive { animation: none; }
+  .carrousel-diapositive[inert] { visibility: hidden; }
+}
+.site-billetterie .carrousel-commande {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff68;
+  border-radius: 50%;
+  background: #171820d9;
+  color: #fff;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+.site-billetterie .carrousel-commande:hover { background: #292b35; }
+.carrousel-precedent, .carrousel-suivant { top: 50%; transform: translateY(-50%); }
+.carrousel-precedent { left: calc(-1 * var(--decalage-fleche)); }
+.carrousel-suivant { right: calc(-1 * var(--decalage-fleche)); }
+.carrousel-pause { right: 10px; }
+.site-billetterie .carrousel-pause { top: 10px; font-size: .9rem; }
+@media (hover: hover) and (pointer: fine) {
+  .carrousel-accueil :is(.carrousel-precedent, .carrousel-suivant) { opacity: 0; pointer-events: none; }
+  .carrousel-accueil:is(:hover, :focus-within) :is(.carrousel-precedent, .carrousel-suivant) { opacity: 1; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carrousel-commande { transition: opacity .18s ease, background-color .18s ease; }
+}
+.carrousel-concert {
+  display: block;
+  position: relative;
+  height: 100%;
+  color: #fff;
+  text-decoration: none;
+}
+.carrousel-concert:focus-visible { outline-offset: -5px; }
+.carrousel-concert { overflow: hidden; background: #151520; }
+.carrousel-concert > .affiche-concert { position: relative; object-fit: contain; object-position: center; }
+.carrousel-fond { position: absolute; inset: 0; overflow: hidden; }
+.carrousel-fond img { filter: blur(32px) brightness(.57); transform: scale(1.14); }
+.carrousel-concert::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #08080bf5, #08080ba8 22%, transparent 66%);
+}
+.carrousel-concert-infos {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: clamp(20px, 3vw, 42px);
+}
+.carrousel-concert-infos h2 {
+  font-family: var(--site-police-titres);
+  font-size: clamp(1.6rem, 3.2vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.carrousel-concert-infos p { margin: 8px 0 0; color: #ededf0; }
+.carrousel-concert-infos strong {
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: #fff;
+  color: #171820;
+  font-size: .9rem;
+}
+.banniere-accueil {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #201309;
+  color: #fff;
+}
+.banniere-accueil img, .banniere-accueil::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.banniere-accueil img { object-fit: cover; object-position: 65% center; z-index: -2; }
+.banniere-accueil::after {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, #130b08e6, #130b0880 45%, transparent 78%);
+}
+.banniere-contenu { width: min(100%, 720px); padding: clamp(32px, 4vw, 60px); }
+.banniere-contenu h2 {
+  margin: 0 0 25px;
+  font-family: var(--site-police-titres);
+  font-size: clamp(2rem, 4.8vw, 4.2rem);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px #130b08b0;
+}
+.banniere-contenu h2 span { display: block; color: #ffd572; }
+.banniere-contenu .fiche-action { border-radius: 99px; padding: 12px 18px; }
+#catalogue-concerts { scroll-margin-top: 16px; }
+#titre-catalogue:focus { outline: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.carrousel-accueil) { scroll-behavior: smooth; }
+}
+.icone-compte {
+  display: inline-grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid var(--site-bord);
+  border-radius: 50%;
+  color: var(--site-texte);
+  background: var(--site-surface);
+}
+.icone-compte:hover { background: var(--site-survol); }
+.icone-compte[aria-current="page"] { background: var(--site-accent); color: #221c12; border-color: transparent; }
+.icone-compte svg { width: 20px; height: 20px; }
+.profil-avatar {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: var(--site-accent);
+  color: #221c12;
+}
+.profil-avatar svg { width: 38px; height: 38px; }
+.profil-donnees { margin: 0 0 20px; }
+.profil-donnees div { display: grid; gap: 4px; padding-block: 10px; border-bottom: 1px solid var(--site-bord); }
+.profil-donnees dt { color: var(--site-secondaire); font-size: .88rem; }
+.profil-donnees dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.profil-modifier { width: 100%; }
+.profil-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 520px) {
+  .carrousel-vue { border-radius: 16px; }
+  .carrousel-precedent, .carrousel-suivant { top: 30%; }
+  .banniere-accueil { align-items: end; }
+  .banniere-contenu { padding: 22px; }
+  .banniere-accueil::after { background: linear-gradient(0deg, #130b08f0, #130b085c 80%); }
+}
+.calendrier-concerts { display: flex; align-items: center; gap: 9px; }
+.calendrier-ruban { display: flex; gap: 2px; min-width: 0; flex: 1; overflow-x: auto; scrollbar-width: none; padding: 4px; }
+.calendrier-case { display: flex; gap: 5px; align-items: center; flex: none; }
+.calendrier-mois { writing-mode: vertical-rl; transform: rotate(180deg); color: var(--site-secondaire); font-size: .76rem; }
+.site-billetterie .calendrier-jour {
+  display: grid; place-items: center; align-content: center; gap: 3px; position: relative;
+  width: 47px; height: 58px; padding: 4px 0 9px; color: var(--site-texte); background: transparent;
+}
+.calendrier-jour span { color: var(--site-secondaire); font-size: .78rem; font-weight: 500; }
+.calendrier-jour strong { font-size: 1.13rem; }
+.calendrier-jour.week-end span { color: #d84049; }
+.theme-sombre .calendrier-jour.week-end span { color: #ff939a; }
+.calendrier-jour i { position: absolute; bottom: 5px; width: 5px; height: 5px; border-radius: 50%; background: #bf8915; }
+.site-billetterie .calendrier-jour[aria-pressed="true"] { background: var(--site-accent); color: #221c12; }
+.site-billetterie .calendrier-jour[aria-pressed="true"] span { color: #221c12; }
+.site-billetterie .calendrier-fleche, .filtres-catalogue-ligne label, .site-billetterie .filtres-catalogue-ligne button {
+  color: var(--site-texte); background: var(--site-surface); border: 1px solid var(--site-bord); border-radius: 99px;
+}
+.site-billetterie .calendrier-fleche { width: 36px; height: 36px; flex: none; padding: 0 0 4px; font-size: 1.4rem; }
+.site-billetterie .calendrier-fleche:hover { background: var(--site-survol); }
+.filtres-catalogue-ligne { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 11px; }
+.filtres-catalogue-ligne label { display: flex; align-items: center; gap: 6px; padding: 7px 12px; font-size: .86rem; font-weight: 650; }
+.filtres-catalogue-ligne :is(select, input) { max-width: 170px; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 400; }
+.filtres-catalogue-ligne option { background: var(--site-surface); }
+.section-catalogue { padding-top: 18px; }
+.titre-decouverte {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding-inline-start: .28em;
+  border-inline-start: .085em solid #e3a800;
+  font-family: var(--site-police-titres);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.012em;
+  line-height: .98;
+  text-wrap: balance;
+}
+.theme-sombre .titre-decouverte { border-inline-start-color: var(--site-accent); }
+.section-catalogue .titre-decouverte { margin-bottom: 18px; }
+.catalogue-page-annonce { margin: -12px 0 16px; color: var(--site-secondaire); font-size: .9rem; }
+.catalogue-pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; }
+.catalogue-fenetre { overflow: clip; margin: -5px; padding: 5px; }
+.site-billetterie .catalogue-pagination .accueil-commande { width: 44px; height: 44px; padding: 0; }
+.catalogue-pagination svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .catalogue-page-suivante { animation: catalogue-suivant .45s cubic-bezier(.22, 1, .36, 1) both; }
+  .catalogue-page-precedente { animation: catalogue-precedent .45s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes catalogue-suivant { from { opacity: .15; transform: translateX(32px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes catalogue-precedent { from { opacity: .15; transform: translateX(-32px); } to { opacity: 1; transform: translateX(0); } }
+}
+.site-billetterie .accueil-commande {
+  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 6px 13px;
+  border: 1px solid var(--site-bord); border-radius: 99px; background: var(--site-surface); color: var(--site-texte);
+}
+.site-billetterie .accueil-commande:not(:disabled, [aria-disabled=true]):hover { background: var(--site-survol); }
+.site-billetterie .accueil-commande:is(:disabled, [aria-disabled=true]) { opacity: .5; cursor: default; }
+.grille-concerts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+.grille-concerts > li { min-width: 0; }
+.carte-concert { height: 100%; min-width: 0; border-radius: 14px; color: var(--site-texte); }
+.carte-concert a { display: flex; flex-direction: column; height: 100%; border-radius: inherit; color: inherit; text-decoration: none; }
+.affiche-concert { display: block; width: 100%; height: 100%; object-fit: cover; }
+.carte-concert > a > .affiche-concert { height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--site-survol); }
+.carte-concert-infos { display: flex; flex-direction: column; flex: 1; gap: 8px; padding: 12px 0 3px; }
+.carte-concert-infos h2 { margin: 0 0 2px; font-size: 1rem; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.carte-concert-meta { display: flex; align-items: start; gap: 7px; margin: 0; color: var(--site-secondaire); line-height: 1.5; font-size: .8125rem; }
+.carte-concert-meta :is(span, time) { min-width: 0; overflow-wrap: anywhere; }
+.carte-concert-meta svg { flex: none; width: 17px; height: 20px; }
+.carte-concert-pied { margin-top: auto; padding-top: 2px; }
+.carte-concert-pied strong { display: inline-block; padding: 7px 14px; border-radius: 99px; background: var(--site-survol); color: var(--site-texte); font-size: .875rem; font-weight: 750; }
+.etat-catalogue { margin: 0; border: 1px solid var(--site-bord); background: var(--site-surface); color: var(--site-secondaire); padding: 19px; border-radius: 12px; }
+.etat-catalogue p { margin: 0 0 8px; }
+.detail-concert { max-width: 1120px; margin: 0 auto; }
+.retour-concerts { display: inline-block; margin: 0 0 22px; color: inherit; font-weight: 650; }
+.detail-concert { max-width: 1440px; }
+.fiche-entete {
+  position: relative; isolation: isolate; overflow: hidden; display: grid;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  min-height: clamp(285px, 28vw, 390px); border-radius: 22px;
+  background: #141323; color: #fff;
+}
+.fiche-fond { position: absolute; z-index: -2; inset: 0; overflow: hidden; }
+.fiche-fond img { filter: blur(32px) brightness(.65); transform: scale(1.17); }
+.fiche-entete::after {
+  content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #080913bb, #08091355 44%, transparent 65%);
+}
+.fiche-affiche { grid-area: 1 / 2; min-width: 0; position: relative; z-index: -2; }
+.fiche-affiche img { position: absolute; inset: 0; object-fit: contain; object-position: center; }
+.fiche-perforation {
+  position: absolute; z-index: 0; top: 0; bottom: 0; left: 48%; width: 30px; transform: translateX(-50%); pointer-events: none;
+  background: radial-gradient(circle at 50% 0, var(--site-fond) 13px, transparent 14px),
+    radial-gradient(circle at 50% 100%, var(--site-fond) 13px, transparent 14px);
+}
+.fiche-perforation::after {
+  content: ''; position: absolute; top: 23px; bottom: 23px; left: 50%; border-left: 2px dashed #ffffff45;
+}
+.site-billetterie .fiche-favori {
+  position: absolute; z-index: 1; top: 18px; right: 18px;
+  display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  border-radius: 50%; border: 1px solid #ffffff40; background: #080b11c9; color: #fff;
+}
+.fiche-favori svg { width: 25px; height: 25px; }
+.favori-liste { position: relative; }
+.favori-liste .fiche-favori { font-size: 1.4rem; }
+.site-billetterie .etat-catalogue a { color: inherit; }
+.site-billetterie .menu-compte a[aria-current="page"] { text-decoration: underline; }
+.site-billetterie .fiche-favori:hover { background: #131620; }
+.site-billetterie .fiche-favori[aria-pressed="true"] { color: #ff7189; }
+.fiche-favori-message { position: absolute; z-index: 1; top: 65px; right: 18px; max-width: min(290px, 80%); padding: 9px 12px; border-radius: 9px; background: #14151bee; color: #fff; }
+.fenetre-favori {
+  width: min(500px, calc(100% - 28px)); max-height: calc(100dvh - 28px);
+  padding: 0; overflow: auto; border: 1px solid #44444c; border-radius: 16px;
+  background: #19191d; color: #f5f5f6; color-scheme: dark;
+}
+.fenetre-favori::backdrop { background: #000a; backdrop-filter: blur(2px); }
+.fenetre-favori-interieur { position: relative; }
+.site-billetterie .fenetre-favori .auth {
+  max-width: none; margin: 0; padding: 0; border: 0; background: transparent; color: inherit;
+}
+.fenetre-favori .auth h2 { padding: 20px 58px 20px 26px; border-bottom: 1px solid #3e3e47; font-size: 1.35rem; }
+.fenetre-favori .auth form { padding: 24px 26px 0; }
+.fenetre-favori .auth .auth-succes { color: #a8e7c3; margin: 12px 26px 0; }
+.fenetre-favori .auth .auth-erreur { color: #ffafb9; }
+.site-billetterie .fenetre-favori .auth input {
+  background: transparent; color: inherit; border-color: #494950; border-radius: 40px; min-height: 49px; padding-inline: 17px;
+}
+.auth-mot-de-passe { position: relative; }
+.site-billetterie .fenetre-favori input[name="motDePasse"] { padding-right: 95px; }
+.site-billetterie .fenetre-favori :is(.auth-voir, .fenetre-fermer, .fenetre-favori-pied button) {
+  background: transparent; color: inherit;
+}
+.site-billetterie .fenetre-favori :is(.auth-voir, .fenetre-fermer, .fenetre-favori-pied button):hover { color: #ffda22; }
+.fenetre-fermer { position: absolute; top: 10px; right: 12px; font-size: 1.55rem; line-height: 1; }
+.auth-voir { position: absolute; bottom: 5px; right: 7px; font-size: .82rem; }
+.fenetre-favori form button[type="submit"] { min-height: 49px; border-radius: 40px; }
+.fenetre-favori-pied { text-align: center; padding: 19px 18px; margin: 0; font-size: .91rem; }
+.fenetre-favori-pied button { padding: 3px; text-decoration: underline; }
+.fiche-infos { grid-area: 1 / 1; align-self: end; padding: clamp(20px, 2.6vw, 36px); }
+.fiche-entete a:not(.fiche-action) { color: inherit; }
+.detail-concert h1 { margin: 12px 0 20px; font-size: clamp(1.5rem, 2.5vw, 2.375rem); }
+.fiche-infos h1 { overflow-wrap: anywhere; margin: 0 0 14px; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.detail-concert time { color: var(--site-secondaire); }
+.fiche-date { display: flex; flex-wrap: wrap; gap: 5px 8px; line-height: 1.45; margin: 0; }
+.fiche-date time { color: #ececf1; }
+.fiche-tarif { width: fit-content; padding: 7px 12px; margin: 15px 0; border-radius: 30px; background: #0809119c; font-weight: 700; }
+.fiche-infos .fiche-action { border-radius: 40px; text-align: center; min-width: min(100%, 215px); }
+.detail-description { max-inline-size: 70ch; margin: 0; font-size: 1rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fiche-section { padding-block: 26px; border-bottom: 1px solid var(--site-bord); scroll-margin-top: 16px; }
+.fiche-section > h2 { margin-bottom: 16px; }
+.fiche-action { display: inline-block; padding: 11px 16px; border-radius: 10px; background: var(--site-accent); color: #221c12; font-weight: 700; text-decoration: none; }
+.fiche-action:hover { background: #ffe665; }
+.fiche-selection { margin-top: 18px; padding: clamp(18px, 3vw, 34px); border: 0; border-radius: 20px; background: #171719; color: #f7f7fa; }
+.fiche-legende, .fiche-zones { padding: 0; list-style: none; }
+.fiche-legende { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.fiche-legende li { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; border: 1px solid #44444b; background: #27272a; font-size: .875rem; font-weight: 700; }
+.fiche-legende li span, .zone-entete h3 span { width: 10px; height: 10px; flex: none; border-radius: 50%; }
+.fiche-zones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.fiche-zones li { display: grid; gap: 15px; padding: clamp(12px, 2vw, 20px); border: 1px solid #424249; border-radius: 18px; background: #19191c; }
+.fiche-zones li.zone-selectionnee { background: #27272c; border-color: #787165; }
+.zone-entete { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.zone-entete h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; overflow-wrap: anywhere; min-width: 0; }
+.zone-stock { margin: 8px 0; font-size: .9rem; }
+.zone-entete strong { white-space: nowrap; font-size: .91rem; }
+.zone-quantite { display: grid; align-items: center; grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 8px; }
+.site-billetterie .zone-quantite button { width: 42px; height: 42px; padding: 0; border-radius: 50%; background: #303035; color: #fff; font-size: 1.5rem; line-height: 1; }
+.site-billetterie .zone-quantite button:hover:enabled { background: var(--site-accent); color: #221c12; }
+.site-billetterie .zone-quantite button:disabled { cursor: default; }
+.zone-quantite output, .zone-complet { text-align: center; padding: 10px 8px; border: 1px solid #44444b; border-radius: 99px; font-variant-numeric: tabular-nums; }
+.zone-complet { margin: 0; color: #bdbdc6; }
+.fiche-total { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin-top: 18px; font-size: .92rem; }
+.fiche-total > span { color: #ceced7; }
+.fiche-total strong { color: var(--site-accent); }
+.fiche-texte {
+  margin-top: clamp(18px, 2.4vw, 30px);
+  border: 1px solid var(--site-bord);
+  border-radius: 20px;
+  background: var(--site-surface);
+}
+.fiche-texte h2 { font-size: clamp(1.125rem, 1.7vw, 1.4rem); line-height: 1.25; letter-spacing: -.02em; }
+.fiche-description { padding: clamp(21px, 4vw, 38px); }
+.fiche-description > h2 { margin: 0 0 12px; }
+.fiche-artiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  width: fit-content;
+  margin: 0 0 16px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--site-survol);
+  font-size: .86rem;
+  font-weight: 650;
+}
+.fiche-artiste span { color: var(--site-secondaire); font-weight: 500; }
+.site-billetterie .fiche-voir-plus {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 6px 14px;
+  border-radius: 99px;
+}
+.fiche-voir-plus span { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.fiche-voir-plus[aria-expanded="true"] span { transform: translateY(2px) rotate(225deg); }
+.fiche-localisation { display: grid; padding: 0; overflow: hidden; }
+.fiche-localisation.avec-carte { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); }
+.fiche-lieu-infos { align-self: center; min-width: 0; padding: clamp(21px, 4vw, 38px); }
+.fiche-lieu-infos h2 { margin: 0 0 10px; }
+.fiche-lieu-nom { margin: 0; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+.fiche-adresse-ligne { display: flex; align-items: center; gap: 12px; }
+.fiche-lieu-adresse { margin: 0; color: var(--site-secondaire); line-height: 1.55; overflow-wrap: anywhere; }
+.fiche-localiser {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%;
+  border: 1px solid var(--site-bord); background: var(--site-accent); color: #221c12;
+}
+.fiche-localiser:hover { background: #ffe665; }
+.fiche-localiser svg { width: 21px; height: 23px; }
+.fiche-carte { min-height: 260px; border-inline-start: 1px solid var(--site-bord); background: var(--site-survol); }
+.fiche-carte iframe { display: block; width: 100%; height: 100%; min-height: 260px; border: 0; }
+@media (max-width: 680px) {
+  .fiche-localisation.avec-carte { grid-template-columns: minmax(0, 1fr); }
+  .fiche-carte { border-inline-start: 0; border-block-start: 1px solid var(--site-bord); }
+  .fiche-carte, .fiche-carte iframe { min-height: 220px; }
+}
+.admin-zones { margin: 0 0 16px; padding: 12px; min-width: 0; border: 1px solid var(--tb-bordure); border-radius: 8px; }
+.admin-zones legend { font-weight: 700; }
+.admin-zones .admin-zone { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+.admin-photo { width: min(220px, 100%); aspect-ratio: 1.6; object-fit: cover; border-radius: 8px; }
+@media (max-width: 1100px) { .grille-concerts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .barre-site-interieur { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; padding-block: 10px; }
+  .recherche-site { grid-row: 2; grid-column: 1 / -1; }
+  .grille-concerts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fiche-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .barre-site-interieur { grid-template-columns: minmax(0, 1fr); }
+  .barre-site .menu-compte { justify-content: flex-start; }
+  .site-billetterie .conteneur { width: calc(100% - 24px); }
+  .grille-concerts, .fiche-entete, .fiche-localisation, .admin-zones .admin-zone { grid-template-columns: 1fr; }
+  .fiche-entete { min-height: 0; }
+  .fiche-affiche { grid-area: 1 / 1; aspect-ratio: 4 / 3; }
+  .fiche-infos { grid-area: 2 / 1; }
+  .fiche-perforation { display: none; }
+  .fiche-infos { position: relative; border-top: 2px dashed #ffffff45; }
+  .fiche-infos::before, .fiche-infos::after { content: ''; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--site-fond); }
+  .fiche-infos::before { left: -12px; }
+  .fiche-infos::after { right: -12px; }
+  .fiche-entete::after { background: linear-gradient(0deg, #080913cb 15%, transparent 70%); }
+  .fiche-zones { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fiche-entree { animation: entree-fiche 1.1s ease-in-out; }
+  .fiche-entree .fiche-infos { animation: apparition-concert .85s .2s backwards ease-in-out; }
+  .apparition-visible { animation: apparition-concert .48s cubic-bezier(.22, 1, .36, 1); }
+  .fiche-texte.apparition-visible { animation-duration: .7s; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .carte-concert a { transition: transform .26s ease; }
+  .carte-concert:hover a { transform: translateY(-4px); }
+  .carte-concert .affiche-concert { transition: box-shadow .26s ease; }
+  .carte-concert:hover .affiche-concert { box-shadow: 0 10px 24px #0003; }
+  .carte-concert a:active { transform: scale(.99); }
+}
+
+@keyframes entree-fiche {
+  from { opacity: .25; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes apparition-concert {
+  from { opacity: .25; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.panier { max-width: 760px; margin: 0 auto; }
+.panier-lignes { list-style: none; padding: 0; }
+.panier-lignes li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 10px 16px; padding: 14px 0; border-bottom: 1px solid var(--site-bord); overflow-wrap: anywhere; }
+.panier-total, .panier-actions { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.icone-compte-panier { position: relative; }
+.panier-compteur {
+  position: absolute; inset: -5px -5px auto auto; min-width: 18px; height: 18px;
+  padding: 0 4px; display: grid; place-items: center; border-radius: 999px;
+  background: #c32432; color: #fff; font-size: .7rem; font-weight: 700;
+}
+.panier { max-width: none; }
+.panier h1 { margin: 0 0 20px; }
+.page-panier { padding-top: 24px; }
+.etat-vide {
+  --panier-disque: #e8e7ee;
+  --panier-point: #cbc9d6;
+  --panier-illustration-clair: #fcfbff;
+  --panier-illustration-fonce: #aaa7bb;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-block-size: clamp(340px, 55svh, 550px);
+  padding: clamp(22px, 5vw, 52px) 12px;
+  color: var(--site-texte);
+  text-align: center;
+}
+.theme-sombre .etat-vide {
+  --panier-disque: #393944;
+  --panier-point: #565663;
+  --panier-illustration-clair: #9999a6;
+  --panier-illustration-fonce: #50505d;
+}
+.etat-vide-integre { min-block-size: clamp(320px, 44svh, 450px); }
+.etat-vide-illustration {
+  position: relative;
+  inline-size: clamp(128px, 18vw, 164px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  margin-bottom: 20px;
+}
+.etat-vide-illustration::before {
+  content: '';
+  position: absolute;
+  inset: 6% 8%;
+  border-radius: 50%;
+  background: var(--panier-disque);
+}
+.etat-vide-illustration span {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--panier-illustration-clair), var(--panier-illustration-fonce) 61%);
+}
+.etat-vide-illustration span:nth-child(1) { inset: 35% 52% 27% 7%; }
+.etat-vide-illustration span:nth-child(2) { inset: 24% 22% 27% 28%; }
+.etat-vide-illustration span:nth-child(3) { inset: 41% 6% 27% 62%; }
+.etat-vide-illustration span:nth-child(4) {
+  inset: 53% 11% 27% 11%;
+  border-radius: 0 0 999px 999px;
+  background: linear-gradient(transparent, var(--panier-illustration-fonce) 70%);
+}
+.etat-vide-illustration::after {
+  content: '';
+  position: absolute;
+  top: 17%;
+  left: 6%;
+  inline-size: 10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--panier-point);
+  box-shadow: 112px -9px 0 -1px var(--panier-point), 124px 13px 0 1px var(--panier-point), -3px 75px 0 1px var(--panier-point);
+}
+.etat-vide-coeur {
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffd761, #f1ad16);
+  color: #302000;
+  box-shadow: 0 9px 20px #16101e31;
+}
+.etat-vide-coeur svg { width: 47%; height: auto; }
+.etat-vide h2 {
+  margin: 0;
+  max-inline-size: 24ch;
+  font: 700 clamp(1.8rem, 3.1vw, 2.5rem) / 1.16 var(--site-police-titres);
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+.etat-vide p { max-width: 44ch; margin: 8px 0 0; color: var(--site-secondaire); line-height: 1.6; text-wrap: balance; }
+.etat-vide .etat-vide-message { color: var(--site-texte); font-weight: 650; }
+.etat-vide-action { margin-top: 22px; }
+.etat-vide-action :is(a, button) {
+  display: inline-grid; place-items: center; min-height: 44px; padding: 10px 20px; border-radius: 999px;
+}
+.paiement-grille { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.paiement-panneau {
+  min-width: 0; padding: clamp(16px, 3vw, 26px); border: 1px solid var(--site-bord);
+  border-radius: 14px; background: var(--site-surface);
+}
+.paiement-panneau h2 { margin: 0; font-size: 1.15rem; }
+.paiement-panneau .panier-actions { align-items: center; }
+.paiement-total { border-top: 1px solid var(--site-bord); padding-top: 16px; font-size: 1.1rem; }
+.paiement-cartes { padding: 0; border: 0; margin: 0; min-inline-size: 0; }
+.paiement-cartes legend { margin-bottom: 10px; font-weight: 700; }
+.paiement-cartes label {
+  display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 8px;
+  border: 1px solid var(--site-bord); border-radius: 10px; cursor: pointer;
+}
+.paiement-cartes label:has(input:checked) { border-color: #bc8b00; box-shadow: inset 0 0 0 1px #bc8b00; }
+.paiement-cartes input { width: auto; accent-color: #bc8b00; }
+.paiement-note { color: var(--site-secondaire); font-size: .9rem; }
+.paiement-valider { width: 100%; border-radius: 999px; }
+.paiement-panneau a { color: inherit; }
+@media (max-width: 760px) {
+  .paiement-grille { grid-template-columns: 1fr; }
+}
+
+.paiement-ecran { padding: clamp(16px, 3vw, 28px); }
+.paiement-retour { width: 40px; height: 40px; padding: 0; margin-bottom: 12px; border-radius: 50%; font-size: 1.4rem; }
+.paiement-champs {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px;
+  padding: 0; margin: 16px 0 0; min-inline-size: 0; border: 0;
+}
+.paiement-champs legend { font-weight: 700; }
+.paiement-champs p, .paiement-numero { grid-column: 1 / -1; }
+.paiement-champs p { margin: 0; }
+.paiement-champs label { display: grid; gap: 5px; font-size: .9rem; }
+.paiement-champs input {
+  width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--site-bord);
+  border-radius: 8px; background: var(--site-fond); color: var(--site-texte);
+}
+#titre-panier:focus { outline: none; }
+
+.recu-paiement {
+  max-width: 570px; margin: 24px auto; padding: clamp(20px, 4vw, 36px);
+  background: var(--site-surface); border: 1px solid var(--site-bord); border-radius: 22px; text-align: center;
+}
+.recu-validation {
+  display: inline-grid; width: 64px; height: 64px; place-items: center; border-radius: 50%;
+  background: #19763b; box-shadow: 0 0 0 7px #26854530; color: #fff; font-size: 2rem;
+}
+.recu-paiement h1 { margin: 23px 0 8px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.recu-paiement > p { margin: 0; color: var(--site-secondaire); }
+.recu-paiement > p strong { color: var(--site-texte); }
+.recu-infos {
+  margin: 22px 0; padding: 16px 20px; background: var(--site-fond); border-radius: 12px; text-align: left;
+}
+.recu-infos > div + div { margin-top: 14px; }
+.recu-infos dt { color: var(--site-secondaire); font-size: .88rem; }
+.recu-infos dd { margin: 4px 0 0; overflow-wrap: anywhere; font-weight: 650; }
+.recu-billets { text-align: left; }
+.recu-telecharger { display: flex; justify-content: center; }
+.recu-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 18px; }
+.recu-liens a { color: var(--site-texte); }

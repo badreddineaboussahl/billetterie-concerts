@@ -1,0 +1,63 @@
+.fenetre-remboursement {
+  box-sizing: border-box;
+  width: min(680px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--site-bord, var(--tb-bordure, #dee1e8));
+  border-radius: 14px;
+  background: var(--site-surface, #fff);
+  color: var(--site-texte, var(--tb-encre, #202939));
+  overflow: auto;
+}
+.fenetre-remboursement::backdrop { background: #090a12a8; }
+.remboursement-entete {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px clamp(13px, 4vw, 26px);
+  border-bottom: 1px solid var(--site-bord, var(--tb-bordure, #dee1e8));
+}
+.remboursement-entete h2 { margin: 0; font-size: clamp(1.2rem, 4vw, 1.55rem); }
+.remboursement-entete button { padding: 0 9px; font-size: 1.3rem; }
+.remboursement-formulaire, .remboursement-detail { padding: 18px clamp(13px, 4vw, 26px); }
+.remboursement-champs { padding: 0; margin: 0; border: 0; min-width: 0; }
+.remboursement-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.remboursement-grille label { display: grid; gap: 5px; font-size: .88rem; font-weight: 600; }
+.remboursement-large { grid-column: 1 / -1; }
+.fenetre-remboursement .remboursement-grille :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--site-bord, #ccd2df);
+  border-radius: 6px;
+  background: var(--site-surface, #fff);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+.fenetre-remboursement .remboursement-grille input[readonly], .remboursement-questions fieldset {
+  background: var(--site-survol, #f1f3f8);
+}
+.remboursement-conditions { font-size: .84rem; line-height: 1.5; }
+.remboursement-questions { margin: 16px 0; }
+.remboursement-questions h3 { font-size: .95rem; }
+.remboursement-questions fieldset {
+  margin: 7px 0;
+  padding: 6px 10px 9px;
+  border: 1px solid var(--site-bord, #ccd2df);
+  border-radius: 6px;
+  font-size: .86rem;
+}
+.remboursement-questions legend { padding-inline: 4px; font-weight: 600; }
+.remboursement-questions label { display: inline-flex; gap: 4px; align-items: center; margin-right: 16px; }
+.remboursement-consentement { display: flex; align-items: start; gap: 8px; margin: 16px 0; font-size: .85rem; }
+.remboursement-consentement input, .remboursement-questions input { width: auto; accent-color: #7750b7; }
+.remboursement-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; margin-top: 16px; }
+.remboursement-detail dl { display: grid; grid-template-columns: minmax(95px, 1fr) 2fr; gap: 10px; }
+.remboursement-detail dt { font-weight: 650; }
+.remboursement-detail dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .remboursement-grille { grid-template-columns: 1fr; }
+}

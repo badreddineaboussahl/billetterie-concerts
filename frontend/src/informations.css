@@ -1,0 +1,69 @@
+.logo-tickvibe {
+  display: block;
+  width: 150px;
+}
+.logo-tickvibe img { display: block; width: 100%; height: auto; }
+.logo-tickvibe img.logo-tickvibe-sombre { display: none; }
+:is(.theme-sombre, .tickvibe-footer) .logo-tickvibe img { display: none; }
+:is(.theme-sombre, .tickvibe-footer) .logo-tickvibe img.logo-tickvibe-sombre { display: block; }
+.marque .logo-tickvibe { width: clamp(120px, 11vw, 164px); }
+.tb-marque .logo-tickvibe { width: 137px; }
+.billet-identite { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.billet-identite .logo-tickvibe { width: 83px; }
+.site-billetterie { display: flex; flex-direction: column; }
+.site-billetterie > main { flex: 1; }
+
+.tickvibe-footer {
+  --footer-fond: #101014;
+  --footer-texte: #f7f7fa;
+  --footer-secondaire: #bcbcc7;
+  --footer-bord: #363640;
+  color: var(--footer-texte);
+  background: var(--footer-fond);
+  border-top: 1px solid var(--footer-bord);
+}
+.tickvibe-footer-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 64px);
+  padding-block: clamp(32px, 5vw, 68px) clamp(28px, 4vw, 56px);
+}
+.tickvibe-footer-marque { display: inline-flex; align-items: center; min-height: 44px; border-radius: 7px; }
+.tickvibe-footer-intro .logo-tickvibe { width: min(175px, 100%); }
+.tickvibe-footer h2 { margin: 0 0 8px; color: var(--footer-secondaire); font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tickvibe-footer p { margin: 8px 0 0; color: var(--footer-secondaire); line-height: 1.6; max-width: 36ch; }
+.tickvibe-footer-intro p { margin-block: 15px 22px; }
+.tickvibe-footer ul { list-style: none; margin: 0; padding: 0; }
+.tickvibe-footer a, .tickvibe-contacts a, .tickvibe-info-contact { color: inherit; font-weight: 600; overflow-wrap: anywhere; }
+.tickvibe-footer li a, .tickvibe-contacts a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.tickvibe-footer a:hover, .tickvibe-footer a[aria-current="page"] { color: var(--site-accent); text-decoration: underline; text-underline-offset: 4px; }
+.tickvibe-footer a:focus-visible { outline-color: var(--site-accent); }
+.tickvibe-contacts { display: grid; width: fit-content; font-style: normal; }
+.tickvibe-contacts a { gap: 9px; }
+.tickvibe-contacts a:hover { text-decoration: underline; }
+.tickvibe-contacts svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.tickvibe-footer-bas { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 20px; border-top: 1px solid var(--footer-bord); padding-block: 12px; color: var(--footer-secondaire); font-size: .9rem; }
+.tickvibe-footer-bas ul { display: flex; flex-wrap: wrap; column-gap: 22px; }
+
+.tickvibe-info { width: min(100%, 810px); margin-inline: auto; padding-top: clamp(8px, 3vw, 28px); }
+.tickvibe-info h1 { margin: 0 0 clamp(16px, 3vw, 30px); font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.12; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.tickvibe-info-carte, .tickvibe-questions details { background: var(--site-surface); border: 1px solid var(--site-bord); border-radius: 14px; }
+.tickvibe-info-carte { padding: clamp(18px, 4vw, 34px); line-height: 1.7; }
+.tickvibe-info-carte > :first-child { margin-top: 0; }
+.tickvibe-info-carte > :last-child { margin-bottom: 0; }
+.tickvibe-info-carte a { color: inherit; }
+.tickvibe-info-carte li + li { margin-top: 9px; }
+.tickvibe-questions { display: grid; gap: 10px; }
+.tickvibe-questions summary { display: flex; gap: 10px; align-items: center; justify-content: space-between; min-height: 50px; padding: 12px 17px; cursor: pointer; font-weight: 675; list-style: none; }
+.tickvibe-questions summary::-webkit-details-marker { display: none; }
+.tickvibe-questions summary::after { content: ''; width: 8px; height: 8px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-inline: 4px; }
+.tickvibe-questions details[open] summary::after { transform: rotate(225deg); }
+.tickvibe-questions summary:focus-visible { outline: 2px solid #bc8b00; outline-offset: 2px; border-radius: 14px; }
+.tickvibe-questions p { margin: 0; padding: 0 17px 16px; color: var(--site-secondaire); line-height: 1.65; }
+.tickvibe-info-contact { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; }
+
+@media (max-width: 960px) { .tickvibe-footer-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 510px) {
+  .tickvibe-footer-grille { gap: 24px 13px; }
+  .tickvibe-footer-intro, .tickvibe-footer-paiement { grid-column: 1 / -1; }
+}

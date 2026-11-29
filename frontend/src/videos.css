@@ -1,0 +1,35 @@
+.accueil-medias { margin-bottom: 24px; }
+.accueil-medias .carrousel-accueil { margin-bottom: 0; min-width: 0; }
+.accueil-medias.avec-video { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr); gap: clamp(18px, 2vw, 28px); }
+.avec-video .carrousel-vue { height: clamp(320px, 29vw, 452px); }
+.avec-video .carrousel-concert-infos h2 { font-size: clamp(1.6rem, 2.5vw, 2.6rem); }
+.avec-video .banniere-contenu h2 { font-size: clamp(2rem, 3.4vw, 3.5rem); }
+.banniere-video { position: relative; isolation: isolate; min-width: 0; overflow: hidden; border-radius: 24px; background: #08080b; }
+.banniere-video .video-plan { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.video-plan-precedent { z-index: 0; }
+.video-plan-actif { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .video-plan-actif { animation: video-fondu .65s ease-out both; }
+  @keyframes video-fondu { from { opacity: 0; transform: scale(1.035); } to { opacity: 1; transform: scale(1); } }
+}
+.site-billetterie .video-son {
+  position: absolute; z-index: 2; top: 12px; right: 12px; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff80; border-radius: 50%; color: #fff; background: #101014c9;
+}
+.site-billetterie .video-son:hover { background: #101014; }
+.video-son svg { width: 21px; height: 21px; }
+.site-billetterie .video-reprendre { position: absolute; z-index: 2; inset: auto 16px 16px; border-radius: 999px; }
+.videos-erreur { grid-column: 1/-1; padding: 12px; color: var(--site-secondaire); }
+.admin-videos { list-style: none; padding: 0; display: grid; gap: 20px; }
+.admin-videos li { display: grid; grid-template-columns: minmax(160px, 250px) minmax(0, 1fr); gap: 18px; align-items: center; padding-top: 18px; border-top: 1px solid var(--tb-bordure); }
+.admin-videos video { width: 100%; aspect-ratio: 16/9; background: #08080b; border-radius: 12px; }
+.admin-videos h3 { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .accueil-medias.avec-video { grid-template-columns: 1fr; }
+  .avec-video .carrousel-vue { height: clamp(300px, 40vw, 400px); }
+  .banniere-video { min-height: 360px; aspect-ratio: 16/10; }
+}
+@media (max-width: 520px) {
+  .banniere-video { min-height: 350px; aspect-ratio: 4/5; border-radius: 16px; }
+  .admin-videos li { grid-template-columns: 1fr; }
+}
