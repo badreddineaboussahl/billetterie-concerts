@@ -46,7 +46,7 @@ Les scripts `schema-*.sql` complètent les tables de base existantes ; ils ne co
 Dans un terminal PowerShell ouvert dans le projet, définir le mot de passe de la base puis lancer le backend :
 
 ```powershell
-$env:DB_PASSWORD = 'votre_mot_de_passe_local'
+$env:DB_PASSWORD = ''
 cd .\billetterie-backend\billetterie-backend
 .\mvnw.cmd spring-boot:run
 ```
