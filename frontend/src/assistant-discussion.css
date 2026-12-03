@@ -1,0 +1,142 @@
+.assistant-widget {
+  position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 45; font: 14px/1.5 Inter, 'Segoe UI', sans-serif; color: var(--site-texte);
+  --assistant-ombre: 0 16px 70px #0003, 0 2px 12px #0001;
+}
+.assistant-widget *, .assistant-widget *::before, .assistant-widget *::after { box-sizing: border-box; }
+.assistant-widget button { font-family: inherit; letter-spacing: normal; }
+.site-billetterie .assistant-widget button:focus-visible,
+.assistant-widget textarea:focus-visible, .assistant-sources summary:focus-visible {
+  outline: 3px solid #a67b00; outline-offset: 3px;
+}
+.assistant-robot { display: block; width: 68px; height: 68px; color: var(--site-accent); }
+.assistant-robot-petit { width: 40px; height: 40px; }
+.site-billetterie .assistant-lanceur {
+  position: relative; display: grid; place-items: center; width: 72px; height: 72px; margin-left: auto;
+  padding: 0; border: 1px solid #ffffff26; border-radius: 25px; background: #23242c; color: #ffda22;
+  box-shadow: 0 8px 26px #0004; transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.site-billetterie .assistant-lanceur:hover { background: #2c2d35; transform: translateY(-3px); box-shadow: 0 12px 32px #0005; }
+.assistant-lanceur .assistant-robot { width: 62px; height: 62px; }
+.assistant-lanceur > svg:not(.assistant-robot) { width: 25px; height: 25px; }
+.assistant-lanceur-label {
+  position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+  padding: 9px 14px; border: 1px solid var(--site-bord); border-radius: 13px;
+  background: var(--site-surface); color: var(--site-texte); box-shadow: 0 4px 20px #0001;
+  white-space: nowrap; font-size: 12px; font-weight: 600;
+}
+.assistant-lanceur:hover .assistant-robot-yeux { transform: translateY(-1px); }
+.assistant-panneau {
+  display: flex; flex-direction: column; width: min(398px, calc(100vw - 32px)); height: min(600px, calc(100dvh - 125px));
+  min-height: 0; margin-bottom: 14px; overflow: hidden; border: 1px solid var(--site-bord); border-radius: 24px;
+  background: var(--site-surface); box-shadow: var(--assistant-ombre); transform-origin: bottom right;
+  animation: assistant-ouvrir 300ms cubic-bezier(.2,.8,.2,1) both;
+}
+.assistant-entete { display: flex; align-items: center; gap: 11px; padding: 16px 16px 16px 18px; border-bottom: 1px solid var(--site-bord); }
+.assistant-avatar { display: grid; place-items: center; width: 45px; height: 45px; flex: none; border-radius: 15px; background: #23242c; }
+.assistant-identite { min-width: 0; flex: 1; }
+.assistant-widget .assistant-identite h2 { margin: 0; font: 700 15px/1.4 Inter, 'Segoe UI', sans-serif; letter-spacing: -.025em; }
+.assistant-identite p { display: flex; align-items: center; gap: 6px; margin: 3px 0 0; color: var(--site-secondaire); font-size: 11px; }
+.assistant-point { width: 6px; height: 6px; border-radius: 50%; background: #579b6a; }
+.site-billetterie .assistant-fermer { display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 10px; border: 0; border-radius: 50%; background: transparent; color: var(--site-secondaire); }
+.site-billetterie .assistant-fermer:hover { background: var(--site-survol); color: var(--site-texte); }
+.assistant-fermer svg { width: 20px; height: 20px; }
+.assistant-fil { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px; scrollbar-width: thin; scrollbar-color: var(--site-bord) transparent; }
+.assistant-bienvenue { text-align: center; }
+.assistant-illustration { position: relative; display: grid; place-items: center; width: 104px; height: 96px; margin: 1px auto 12px; }
+.assistant-illustration > span { position: absolute; width: 88px; height: 88px; border: 1px solid var(--site-bord); border-radius: 32px; transform: rotate(-10deg); background: var(--site-fond); }
+.assistant-illustration .assistant-robot { position: relative; width: 76px; height: 76px; color: #bc8c00; }
+.theme-sombre .assistant-illustration .assistant-robot { color: var(--site-accent); }
+.assistant-widget .assistant-surtitre { margin: 0 0 7px; color: var(--site-secondaire); font-size: 10px; font-weight: 700; letter-spacing: .13em; }
+.assistant-widget .assistant-bienvenue h3 { margin: 0; color: var(--site-texte); font: 700 26px/1.14 Inter, 'Segoe UI', sans-serif; letter-spacing: -.045em; }
+.assistant-bienvenue > p:last-of-type { margin: 12px auto 18px; max-width: 295px; font-size: 13px; color: var(--site-secondaire); line-height: 1.6; }
+.assistant-suggestions { display: grid; gap: 8px; }
+.site-billetterie .assistant-suggestions button {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px;
+  padding: 10px 14px; border: 1px solid var(--site-bord); border-radius: 12px;
+  background: var(--site-fond); color: var(--site-texte); text-align: left; font-size: 12px; font-weight: 500;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.site-billetterie .assistant-suggestions button:hover { background: var(--site-survol); border-color: #b99320; }
+.assistant-suggestions svg { width: 15px; height: 15px; color: var(--site-secondaire); }
+.assistant-messages { display: grid; gap: 16px; }
+.assistant-message { min-width: 0; max-width: 94%; padding: 12px 14px; border-radius: 16px 16px 16px 4px; background: var(--site-fond); border: 1px solid var(--site-bord); overflow-wrap: anywhere; }
+.assistant-message-client { justify-self: end; border: 0; border-radius: 16px 16px 4px 16px; background: #ffda22; color: #232018; }
+.assistant-auteur { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 700; letter-spacing: .025em; }
+.assistant-message p { margin: 0; font-size: 13px; line-height: 1.65; white-space: pre-wrap; }
+.assistant-sources { margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--site-bord); color: var(--site-secondaire); font-size: 11px; }
+.assistant-sources summary { width: fit-content; cursor: pointer; padding: 4px 0; }
+.assistant-catalogue { display: grid; gap: 10px; margin-top: 14px; }
+.assistant-widget .assistant-carte {
+  display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding: 9px; min-width: 0;
+  border: 1px solid var(--site-bord); border-radius: 13px; background: var(--site-surface);
+  color: var(--site-texte); text-decoration: none; transition: border-color 180ms ease, background 180ms ease;
+}
+.assistant-widget .assistant-carte:hover { border-color: #b99320; background: var(--site-survol); }
+.assistant-widget .assistant-carte:focus-visible { outline: 3px solid #a67b00; outline-offset: 3px; }
+.assistant-carte img { width: 78px; height: 108px; object-fit: cover; object-position: center; border-radius: 8px; background: var(--site-fond); }
+.assistant-carte-infos { display: flex; flex-direction: column; justify-content: center; min-width: 0; gap: 5px; }
+.assistant-carte-titre { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 12px; font-weight: 750; line-height: 1.4; letter-spacing: -.015em; }
+.assistant-carte time, .assistant-carte-lieu { font-size: 11px; line-height: 1.4; color: var(--site-secondaire); }
+.assistant-carte-lieu { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.assistant-carte-bas { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.assistant-carte-bas strong { font-size: 12px; }.assistant-carte-complet { font-size: 10px; color: var(--site-secondaire); }
+.assistant-carte-lien { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 650; }
+.assistant-carte-lien svg { width: 12px; height: 12px; }
+.assistant-sources ul { padding-left: 16px; margin: 7px 0 0; display: grid; gap: 5px; }
+.assistant-billets { display: grid; gap: 14px; margin-top: 14px; }
+.assistant-billet { min-width: 0; padding: 14px; border: 1px solid var(--site-bord); border-radius: 14px; background: var(--site-surface); }
+.assistant-billet-entete { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.assistant-billet-entete > span:first-child { font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--site-secondaire); }
+.assistant-billet-statut { border-radius: 20px; padding: 3px 8px; background: #e0f4e9; color: #23563b; font-size: 11px; font-weight: 600; }
+.assistant-billet-annule { background: var(--site-survol); color: var(--site-secondaire); }
+.assistant-widget .assistant-billet h3 { margin: 0 0 7px; font: 750 13px/1.45 Inter, 'Segoe UI', sans-serif; letter-spacing: -.015em; }
+.assistant-billet time, .assistant-widget .assistant-billet-lieu { display: block; margin: 0 0 5px; font-size: 11px; line-height: 1.5; color: var(--site-secondaire); }
+.assistant-billet-talon { position: relative; display: flex; justify-content: space-between; gap: 8px; margin: 12px -14px 10px; padding: 12px 14px 0; border-top: 1px dashed var(--site-bord); font-size: 12px; }
+.assistant-billet-talon::before, .assistant-billet-talon::after { content: ''; position: absolute; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--site-fond); border: 1px solid var(--site-bord); }
+.assistant-billet-talon::before { left: -5px; }.assistant-billet-talon::after { right: -5px; }
+.assistant-widget .assistant-billet-reference { margin: 0; color: var(--site-secondaire); font-size: 10px; }
+.assistant-billet-reference span { display: block; margin-bottom: 3px; }
+.assistant-billet-reference code { display: block; font-size: 10px; overflow-wrap: anywhere; }
+.assistant-widget .assistant-billet-suivi { margin: 10px 0 0; font-size: 11px; }
+.assistant-billet-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 13px; }
+.assistant-billet-actions a { display: flex; align-items: center; justify-content: center; min-height: 44px; color: var(--site-texte); text-align: center; font-size: 11px; }
+.assistant-widget a.assistant-billet-pdf { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px; min-height: 44px; border: 1px solid #c3a014; border-radius: 9px; background: var(--site-accent); color: #221c12; text-decoration: none; font-size: 12px; font-weight: 700; }
+.assistant-billet-pdf svg { width: 16px; height: 16px; }
+.assistant-billet-actions a:focus-visible, .assistant-billets-tous:focus-visible { outline: 3px solid #a67b00; outline-offset: 3px; }
+.assistant-widget .assistant-billets-plus { border: 1px solid var(--site-bord); border-radius: 10px; color: var(--site-texte); background: var(--site-surface); font-size: 12px; min-height: 44px; }
+.assistant-billets-tous { display: block; margin-top: 10px; padding: 5px 0; text-align: center; color: var(--site-texte); font-size: 12px; font-weight: 650; }
+.assistant-attente { display: flex; gap: 9px; align-items: center; margin-top: 16px; color: var(--site-secondaire); font-size: 11px; }
+.assistant-points { display: flex; align-items: center; gap: 4px; height: 20px; }
+.assistant-points i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: assistant-patienter 1100ms ease-in-out infinite; }
+.assistant-points i:nth-child(2) { animation-delay: 150ms; }.assistant-points i:nth-child(3) { animation-delay: 300ms; }
+.assistant-erreur { margin-top: 16px; padding: 12px; border: 1px solid #bb596766; border-radius: 12px; background: var(--site-fond); }
+.assistant-erreur p { margin: 0 0 8px; font-size: 12px; line-height: 1.6; }
+.site-billetterie .assistant-erreur button { min-height: 44px; padding: 6px 12px; border: 1px solid var(--site-bord); border-radius: 8px; color: var(--site-texte); background: var(--site-surface); font-size: 12px; }
+.assistant-composition { flex: none; padding: 13px 16px 12px; border-top: 1px solid var(--site-bord); background: var(--site-surface); }
+.assistant-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.assistant-champ { display: flex; align-items: center; gap: 8px; padding: 6px; border: 1px solid var(--site-bord); border-radius: 16px; background: var(--site-fond); }
+.assistant-champ:focus-within { border-color: #b99320; box-shadow: 0 0 0 2px #cda80020; }
+.assistant-widget textarea { display: block; min-width: 0; flex: 1; height: 48px; min-height: 48px; max-height: 90px; padding: 5px 7px; border: 0; border-radius: 8px; resize: none; color: var(--site-texte); background: transparent; font: 13px/1.45 Inter, 'Segoe UI', sans-serif; }
+.assistant-widget textarea::placeholder { color: var(--site-secondaire); }
+.site-billetterie .assistant-envoyer { display: grid; place-items: center; width: 44px; height: 44px; padding: 11px; flex: none; border: 0; border-radius: 12px; background: #ffda22; color: #232018; }
+.assistant-envoyer svg { width: 22px; height: 22px; }
+.site-billetterie .assistant-envoyer:disabled { opacity: .45; cursor: not-allowed; }
+.assistant-composition form > p { margin: 8px 0 0; text-align: center; color: var(--site-secondaire); font-size: 10px; line-height: 1.4; }
+@keyframes assistant-ouvrir { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes assistant-patienter { 0%, 80%, 100% { transform: translateY(0); opacity: .45; } 40% { transform: translateY(-3px); opacity: 1; } }
+@media (max-width: 520px) {
+  .assistant-widget { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+  .site-billetterie .assistant-lanceur { width: 60px; height: 60px; border-radius: 21px; }
+  .assistant-lanceur .assistant-robot { width: 53px; height: 53px; }
+  .assistant-lanceur-label { display: none; }
+  .assistant-panneau { width: calc(100vw - 24px); height: min(580px, calc(100dvh - 100px)); margin-bottom: 10px; border-radius: 20px; }
+  .assistant-widget textarea { font-size: 16px; }
+}
+@media (max-height: 540px) {
+  .assistant-panneau { height: calc(100dvh - 125px); }
+  .assistant-entete { padding-block: 8px; }.assistant-composition { padding-block: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-widget *, .assistant-widget *::before, .assistant-widget *::after { animation: none !important; transition: none !important; }
+}

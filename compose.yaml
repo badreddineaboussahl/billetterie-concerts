@@ -25,6 +25,8 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/billetterie
       SPRING_DATASOURCE_USERNAME: postgres
+      ASSISTANT_GRPC_HOST: assistant
+      ASSISTANT_GRPC_PORT: "50051"
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Définis DB_PASSWORD}
       DB_PASSWORD: ${DB_PASSWORD:?Définis DB_PASSWORD}
     depends_on:
@@ -39,5 +41,26 @@ services:
     depends_on:
       - backend
 
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama_data:/root/.ollama
+
+  assistant:
+    image: tickvibe-assistant
+    build:
+      context: ./assistant-ai
+    environment:
+      GRPC_BIND: 0.0.0.0:50051
+      OLLAMA_CHAT_URL: http://ollama:11434/api/chat
+      TICKVIBE_API_URL: http://backend:8080
+      HF_HOME: /cache/huggingface
+    volumes:
+      - huggingface_cache:/cache/huggingface
+    depends_on:
+      - ollama
+
 volumes:
   postgres_data:
+  ollama_data:
+  huggingface_cache:

@@ -9,6 +9,7 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
+      '/api/assistant': { target: process.env.BILLETTERIE_API_URL ?? 'http://localhost:8080' },
       '/api/concerts': api,
       '/api/artistes': api,
       '/api/videos': api,

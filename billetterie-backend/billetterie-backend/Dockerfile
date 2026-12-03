@@ -6,6 +6,7 @@ COPY billetterie-backend/billetterie-backend/.mvn .mvn
 COPY billetterie-backend/billetterie-backend/mvnw mvnw
 COPY billetterie-backend/billetterie-backend/pom.xml pom.xml
 COPY billetterie-backend/billetterie-backend/src src
+COPY proto /app/proto
 
 RUN chmod +x mvnw \
     && sed -i 's/\r$//' mvnw \

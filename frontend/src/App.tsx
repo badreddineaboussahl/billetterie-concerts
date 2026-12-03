@@ -13,6 +13,7 @@ import { Notifications } from './Notifications';
 import { TableauDeBord } from './TableauDeBord';
 import { LogoTickVibe, PageInformation, PiedDePage, titresInformations } from './Informations';
 import './catalogue.css';
+import { AssistantDiscussion } from './AssistantDiscussion';
 
 type Vue = 'catalogue' | 'connexion' | 'inscription';
 
@@ -273,7 +274,7 @@ export function App() {
           </>}
       </main>
       <PiedDePage />
-
+      <AssistantDiscussion key={compte ? `${compte.id}-${compte.type_compte}` : 'visiteur'} />
     </div>
   );
 }

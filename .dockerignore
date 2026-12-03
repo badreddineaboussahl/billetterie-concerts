@@ -4,6 +4,8 @@
 **/target
 **/.venv
 **/__pycache__
+**/base_vectorielle
 **/*.dump
 .env
 .env.*
+assistant-ai/

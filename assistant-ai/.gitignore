@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+base_vectorielle/
+.cache/
+.pytest_cache/
+.env
+.env.*
+*.log

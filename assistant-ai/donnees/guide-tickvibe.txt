@@ -1,0 +1,61 @@
+PRÉSENTATION DE TICKVIBE
+
+TickVibe te permet de découvrir des concerts et d’acheter tes billets en ligne.
+Tu peux consulter les artistes, les lieux et les zones tarifaires.
+
+
+COMPTE CLIENT
+
+Pour acheter un billet, tu dois créer un compte puis te connecter.
+Tu peux consulter et modifier tes informations depuis ton profil.
+
+
+ACHAT DE BILLETS
+
+Tu dois ouvrir la fiche du concert, choisir les zones et les quantités,
+puis ajouter tes billets au panier. Ouvre ensuite ton panier et passe au paiement.
+
+
+DISPONIBILITÉ DES PLACES
+
+Ajouter un billet au panier ne bloque pas les places.
+Tes places sont vérifiées au moment de confirmer le paiement.
+Si les dernières places ont déjà été vendues, tu ne peux plus confirmer cet achat.
+
+
+PAIEMENT
+
+Tu dois choisir Visa ou Mastercard et saisir les coordonnées de test affichées
+dans le formulaire. Le paiement est simulé : aucun débit bancaire n’est effectué.
+
+
+BILLETS ÉLECTRONIQUES
+
+Après un achat réussi, tu peux télécharger tes billets PDF depuis la confirmation
+ou depuis Mes billets. Ton billet contient le concert, la zone, le prix,
+la date, le lieu, sa référence et un code-barres.
+
+
+FAVORIS
+
+Tu dois te connecter, puis cliquer sur le cœur du concert pour l’ajouter à tes favoris.
+Tu peux ensuite le retrouver dans Mes favoris.
+
+
+REMBOURSEMENT
+
+Tu dois ouvrir Mes billets, choisir ton billet et cliquer sur « Annuler et demander
+le remboursement » si cette action est disponible. Remplis le formulaire et envoie
+ta demande. Ta demande sera examinée et pourra être acceptée ou refusée.
+Tu pourras suivre son état dans Mes billets.
+
+
+NOTIFICATIONS
+
+Clique sur l’icône de cloche pour consulter tes notifications.
+Tu y retrouves les messages concernant tes achats et tes remboursements.
+
+
+CONTACT
+
+Tu peux contacter TickVibe au 0714758755 ou par e-mail à TickVibe@gmail.com.

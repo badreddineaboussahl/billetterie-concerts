@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package tickvibe.assistant;
+
+option java_package = "com.example.demo.assistant.grpc";
+option java_multiple_files = true;
+option java_outer_classname = "AssistantProto";
+
+// Service appelé par le backend Spring Boot.
+service AssistantService {
+  rpc Discuter (DemandeDiscussion) returns (ReponseDiscussion);
+}
+
+// Question envoyée à l’assistant.
+message DemandeDiscussion {
+  string question = 1;
+  repeated HistoriqueMessage historique = 2;
+  repeated ConcertAssistant catalogue = 3;
+  bool catalogue_fourni = 4;
+  string instant_recherche = 5;
+}
+
+message HistoriqueMessage {
+  string role = 1;
+  string contenu = 2;
+}
+
+// Réponse produite par le RAG et Ollama.
+message ReponseDiscussion {
+  string reponse = 1;
+  repeated Source sources = 2;
+  repeated ConcertAssistant concerts = 3;
+  string version = 4;
+}
+
+// Résultats vérifiés dans le catalogue public, affichés sous forme de cartes.
+message ConcertAssistant {
+  int64 id = 1;
+  string titre = 2;
+  string artiste = 3;
+  string lieu = 4;
+  string date_concert = 5;
+  string prix = 6;
+  int32 stock_disponible = 7;
+  bool a_photo = 8;
+  string genre = 9;
+  string adresse = 10;
+}
+
+// Passage du guide consulté.
+message Source {
+  string document = 1;
+  int32 passage = 2;
+}
