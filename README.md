@@ -72,7 +72,7 @@ Les volumes conservent PostgreSQL, les modèles Ollama et le cache Hugging Face.
 Backend, depuis `billetterie-backend/billetterie-backend` :
 
 ```powershell
-$env:DB_PASSWORD = 'votre_mot_de_passe_local'
+$env:DB_PASSWORD = ''
 .\mvnw.cmd spring-boot:run
 ```
 
